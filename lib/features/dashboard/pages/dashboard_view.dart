@@ -15,7 +15,7 @@ class DashboardView extends StatefulWidget {
 }
 
 class _AppState extends State<DashboardView> {
-  ValueNotifier<int> _selectedPage = ValueNotifier(0);
+  final ValueNotifier<int> _selectedPage = ValueNotifier(0);
 
   late List<Widget> pages;
 

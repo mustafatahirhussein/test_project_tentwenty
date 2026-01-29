@@ -14,10 +14,22 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
     try {
       final movie = await _repostory.getUpcomingMovies();
       final item = UpcomingMovieModel.fromEntity(movie);
-      
+
       emit(MovieSuccessState(item));
     } catch (e) {
       emit(MovieFailuretate(e.toString()));
+    }
+  }
+
+  getMovieTrailer(String movieId) async {
+    emit(MovieLoadingState());
+
+    try {
+      final trailer = await _repostory.getMovieTrailer(movieId);
+
+      emit(TrailerSuccess(trailer));
+    } catch (e) {
+      emit(TrailerFailuretate(e.toString()));
     }
   }
 }

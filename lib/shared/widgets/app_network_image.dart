@@ -3,16 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:test_project_tentwenty/shared/widgets/loading_indicator.dart';
 
 class AppNetworkImage extends StatelessWidget {
-  const AppNetworkImage({super.key, required this.url, this.height,});
+  const AppNetworkImage({super.key, required this.url, this.height, this.width,});
 
   final String url;
-  final double? height;
+  final double? height, width;
 
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
       imageUrl: url,
-      width: double.infinity,
+      width: width ?? double.infinity,
       height: height,
       fit: BoxFit.cover,
       memCacheHeight: 300,
