@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart';
 import 'package:test_project_tentwenty/core/constants/constants.dart';
 import 'package:test_project_tentwenty/features/movie/domain/entities/movie_entity.dart';
 
@@ -22,6 +23,10 @@ class MovieDatasourceImpl implements MovieRemoteDataSource {
       ));
 
       if(response.statusCode == 200 && response.data != null) {
+
+        debugPrint(
+          "movie data ${response.data}",
+        );
         return UpcomingMovieEntity.fromJson(response.data);
       }
       else {
